@@ -1,0 +1,51 @@
+---
+import type { Project } from '../content';
+
+interface Props {
+  kind: Project['visual'];
+}
+
+const { kind } = Astro.props;
+const labels = {
+  graph: { name: 'Metadata graph', note: 'Artist attribution' },
+  playlist: { name: 'Playlist continuation', note: 'Candidate ranking' },
+  typing: { name: 'Typing patterns', note: 'Uncertainty' },
+};
+
+const graphPoints = [
+  [15, 54], [28, 27], [33, 75], [40, 49], [55, 39], [65, 72], [70, 49], [77, 20], [87, 62], [83, 87],
+];
+const graphEdges = [
+  [0, 1], [0, 2], [0, 3], [1, 3], [2, 3], [1, 4], [3, 4], [3, 6], [4, 6], [5, 6], [5, 8], [5, 9], [6, 7], [6, 8], [7, 8], [8, 9],
+];
+---
+<div class:list={['project-visual', kind]} aria-hidden="true">
+  <span class="visual-title">{labels[kind].name}</span>
+  <div class="visual-field">
+    {kind === 'graph' && (
+      <svg viewBox="0 0 100 100" class="graph-drawing">
+        {graphEdges.map(([from, to]) => (
+          <line x1={graphPoints[from][0]} y1={graphPoints[from][1]} x2={graphPoints[to][0]} y2={graphPoints[to][1]} />
+        ))}
+        {graphPoints.map(([x, y], i) => <circle cx={x} cy={y} r={i === 3 || i === 6 ? 4 : 2.3} class:list={{ 'graph-highlight': i === 3 || i === 6 }} />)}
+      </svg>
+    )}
+    {kind === 'playlist' && (
+      <div class="playlist-drawing">
+        <div class="playlist-item"><span></span><i></i><b></b></div>
+        <div class="playlist-item"><span></span><i></i><b></b></div>
+        <div class="playlist-item"><span></span><i></i><b></b></div>
+        <div class="playlist-item playlist-candidate"><span>+</span><i></i><b></b></div>
+      </div>
+    )}
+    {kind === 'typing' && (
+      <svg class="typing-drawing" viewBox="0 0 240 110">
+        <path class="typing-axis" d="M12 12v85h216" />
+        <path class="typing-band" d="M14 94C46 91 61 74 78 52S109 15 133 20s35 41 52 58 26 15 42 17C205 95 189 95 174 85s-25-37-43-40-26 8-46 25-42 24-71 24Z" />
+        <path class="typing-curve" d="M14 94C47 93 65 79 82 61s33-35 50-29 30 39 48 53 30 9 47 10" />
+        <path class="typing-guide" d="M128 13v84" />
+      </svg>
+    )}
+  </div>
+  <span class="visual-caption">{labels[kind].note} <span>·</span> Concept diagram</span>
+</div>

@@ -1,0 +1,21 @@
+---
+import type { Project } from '../content';
+import ProjectVisual from './ProjectVisual.astro';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+<article class="project-entry">
+  <ProjectVisual kind={project.visual} />
+  <div class="project-copy">
+    <p class="project-meta"><span>{project.category}</span><span class:list={['project-context', { exploring: project.visual === 'typing' }]}>{project.context}</span></p>
+    <h3>{project.title}</h3>
+    <p class="project-question">{project.question}</p>
+    <p>{project.approach}</p>
+    <p class="takeaway"><strong>{project.takeawayLabel}.</strong> {project.takeaway}</p>
+    {project.github && <a class="text-link" href={project.github} aria-label={'GitHub repository for ' + project.title}>View on GitHub</a>}
+  </div>
+</article>

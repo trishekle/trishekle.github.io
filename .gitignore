@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+
+# Original portrait upload. The web copy is in public/.
+/WhatsApp Image 2026-06-03 at 22.43.38.jpeg

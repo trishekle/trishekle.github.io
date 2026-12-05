@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+---
+<BaseLayout title="Page not found | Trisha Dandapat" description="This page could not be found.">
+  <main id="main" class="wrap error-page" tabindex="-1">
+    <p class="eyebrow">404</p>
+    <h1>Page not found</h1>
+    <p>Head back to the homepage to explore projects, interests, and notes.</p>
+    <a class="button" href={base}>Return home</a>
+  </main>
+</BaseLayout>
