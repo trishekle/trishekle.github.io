@@ -9,8 +9,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
   <main id="main" tabindex="-1">
     <section class="wrap hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">{site.eyebrow}</p>
-        <h1 id="hero-title">{site.headline} <em>{site.headlineEmphasis}</em></h1>
+        <h1 id="hero-title">{site.name}</h1>
+        <p class="hero-subtitle">{site.heroSubtitle}</p>
         <p class="hero-intro">{site.intro}</p>
         <div class="hero-actions">
           <a class="button" href="#projects">Explore projects</a>

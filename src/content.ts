@@ -13,10 +13,8 @@ export type Project = {
 export const site = {
   name: 'Trisha Dandapat',
   title: 'Trisha Dandapat | AI, Data Science & Product',
-  description: 'Trisha Dandapat builds with applied machine learning and data, from solar anomaly detection to music recommendation and personalization.',
-  eyebrow: 'TRISHA · AI / DATA / PRODUCT',
-  headline: 'I build intelligent products',
-  headlineEmphasis: 'with data.',
+  description: 'Trisha Dandapat explores applied AI, data science, and product through work in solar anomaly detection, music recommendation, and personalization.',
+  heroSubtitle: 'Applied AI, data science, and product',
   intro: 'I’m interested in how machine learning, statistical reasoning, and product thinking can come together to solve meaningful problems. I’m currently exploring applied AI, personalization, and data-driven experiences.',
   focus: 'Bayesian personalization and applied machine learning.',
   about: 'I’m Trisha, a data science student interested in how machine learning can make products more personal and useful. I like working through the whole problem, from making sense of messy data and testing a model to building something people can use.',

@@ -169,12 +169,17 @@ h3 { font-size: clamp(1.65rem, 3.2vw, 2.85rem); }
 }
 
 .hero h1 {
-  margin-block: 1rem 1.35rem;
+  margin-bottom: .65rem;
   text-wrap: initial;
 }
 
-.hero h1 em { color: var(--fern); font-weight: 470; }
-.hero p:not(.eyebrow) { color: var(--muted); }
+.hero-subtitle {
+  margin-bottom: 1.35rem;
+  color: var(--fern);
+  font: italic 470 clamp(1.3rem, 3vw, 2rem)/1.2 var(--serif);
+}
+
+.hero-intro, .current-focus { color: var(--muted); }
 .hero-intro { max-width: 46ch; font-size: clamp(1rem, 1.45vw, 1.14rem); }
 
 .hero-actions {
@@ -553,7 +558,6 @@ h3 { font-size: clamp(1.65rem, 3.2vw, 2.85rem); }
 @media (min-width: 54rem) {
   .hero { grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr); }
   .hero h1 { font-size: clamp(2.85rem, 5.2vw, 4.85rem); }
-  .hero h1 em { display: block; }
 }
 
 @media (max-width: 53.999rem) {
