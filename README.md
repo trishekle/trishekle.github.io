@@ -1,6 +1,6 @@
 # Trisha Dandapat’s portfolio
 
-A static Astro site about applied AI, data science, and product. The homepage contains project write-ups, interests, an about section, questions for future notes, and contact links.
+A static Astro site about applied AI, data science, and product. The homepage contains project write-ups, experience, interests, an about section, questions for future notes, and contact links.
 
 ## Run locally
 
@@ -23,7 +23,7 @@ npm run preview
 
 ## Edit content
 
-- `src/content.ts` holds the headline, current focus, project copy and links, Bayes project status, interests, biography, and note topics.
+- `src/content.ts` holds the headline, current focus, project copy and links, Bayes project status, experience, education, interests, biography, and note topics.
 - To replace the About portrait, put the new image in `public/` and update `site.profileImage` and its alt text. The display crop is square and aligned to the right for the current landscape photo.
 - Fill in `site.contact.linkedin` with the full LinkedIn URL and `site.contact.email` with an email address when ready. Each link appears once its value is set.
 - `src/styles/global.css` holds the type, color, and layout styles. `src/components/ProjectVisual.astro` contains the conceptual project diagrams.
